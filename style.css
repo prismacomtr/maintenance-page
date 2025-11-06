@@ -1,0 +1,114 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #121212;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+
+body::before,
+body::after {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: linear-gradient(45deg, #ff00c1, #9a00ff);
+    border-radius: 50%;
+    filter: blur(150px);
+    z-index: -1;
+    animation: move 20s infinite linear;
+}
+
+body::after {
+    background: linear-gradient(45deg, #00c2ff, #00ff87);
+    animation-delay: -10s;
+    bottom: -100px;
+    right: -100px;
+}
+
+@keyframes move {
+    0%, 100% {
+        transform: translateY(-50px) translateX(-50px);
+    }
+    50% {
+        transform: translateY(50px) translateX(50px);
+    }
+}
+
+.container {
+    text-align: center;
+    padding: 2rem;
+}
+
+.content {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 3rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+p {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    max-width: 500px;
+    line-height: 1.6;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+.countdown div {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 1rem;
+    border-radius: 10px;
+    min-width: 90px;
+}
+
+.countdown span {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+.countdown p {
+    font-size: 0.9rem;
+    margin-bottom: 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2rem;
+    }
+    .content {
+        padding: 2rem;
+    }
+    .countdown {
+        flex-direction: column;
+    }
+}
